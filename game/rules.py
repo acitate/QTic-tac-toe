@@ -16,6 +16,13 @@ __WINNING_LINES = [
 
 
 def get_winner(board: Board):
+    """
+    Check board and return winner. Returns None if no winner
+    
+    :param board: board to check
+    :type board: Board
+    """
+
     for line in __WINNING_LINES:
         a = board.get_cell(*line[0])
         b = board.get_cell(*line[1])
@@ -27,6 +34,14 @@ def get_winner(board: Board):
 
 
 def is_draw(board: Board, winner):
+    """
+    Check if match is a draw
+
+    :param board: board to check
+    :type board: Board
+    :param winner: 
+    """
+
     if winner is not None:
         return False
     elif len(board.get_empty_cells()) == 0:
@@ -35,14 +50,14 @@ def is_draw(board: Board, winner):
         return False
 
 
-def is_game_over(board: Board, winner):
-    if winner is None or is_draw(board):
-        return True
-    
-    return False
-
-
 def evaluate_board(board: Board):
+    """
+    Evaluate the situation of a board
+    
+    :param board: target board
+    :type board: Board
+    """
+    
     winner = get_winner(board)
     if winner:
         return winner
