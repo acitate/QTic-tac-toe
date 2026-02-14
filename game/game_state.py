@@ -43,7 +43,7 @@ class GameState:
         """
         Return a copy of game's board
         """
-        
+
         return self.board.copy()
 
 
