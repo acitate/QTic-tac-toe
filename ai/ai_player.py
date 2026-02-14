@@ -11,4 +11,4 @@ class AiPlayer:
         if self.ai == "Random":
             return ai.random.get_move(game_state)
         elif self.ai == "Minimax":
-            pass
+            return ai.minimax.get_move(game_state)
