@@ -9,7 +9,6 @@ class MainApp(QMainWindow):
         super(MainApp, self).__init__()
         self.ui = Ui_QTicTacToe()
         self.ui.setupUi(self)
-        self.ui.ai.hide()
 
         self.game_state = GameState() # Initilaize new match
         self.ai_player = AiPlayer(self.ui.ai.currentText()) # Create new AI player 
@@ -30,7 +29,8 @@ class MainApp(QMainWindow):
         self.ui.quit.clicked.connect(self.close) # Connect quit button to close the app
         self.ui.new_game.clicked.connect(self.reset_game) # Connect New game button to game reset
         self.ui.mode.currentTextChanged.connect(self.set_mode) # Connect mode combo box to game mode changer
-        
+        self.ui.ai.currentTextChanged.connect(self.set_ai)
+
         for row in range(3):
             for col in range(3):
                 btn = self.buttons[row][col]
@@ -90,8 +90,17 @@ class MainApp(QMainWindow):
 
         if self.ui.ai.isHidden():
             self.ui.ai.show()
+            self.ui.label_3.show()
         else:
             self.ui.ai.hide()
+            self.ui.label_3.hide()
 
         self.reset_game()
         print(f"Mode changed to {self.mode}")
+
+
+    def set_ai(self):
+        self.ai_player = AiPlayer(self.ui.ai.currentText())
+
+        self.reset_game()
+        print(f"AI set to {self.ui.ai.currentText()}")

@@ -122,6 +122,8 @@ class Ui_QTicTacToe(object):
         self.statusbar = QStatusBar(QTicTacToe)
         self.statusbar.setObjectName(u"statusbar")
         QTicTacToe.setStatusBar(self.statusbar)
+        self.ai.hide()
+        self.label_3.hide()
 
         self.retranslateUi(QTicTacToe)
 
