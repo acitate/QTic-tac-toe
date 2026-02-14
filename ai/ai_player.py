@@ -1,11 +1,11 @@
 from game.game_state import GameState
-import ai.random, ai.minimax
+import ai.random
+import ai.minimax
 
 
 class AiPlayer:
     def __init__(self, ai: str):
         self.ai = ai
-
 
     def request_move(self, game_state: GameState):
         if self.ai == "Random":

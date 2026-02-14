@@ -1,5 +1,6 @@
 from copy import deepcopy
 
+
 class Board:
     """
     The board of the game, as a data structure.
@@ -12,17 +13,15 @@ class Board:
             [None, None, None]
         ]
 
-
     def get_cell(self, row, col):
         """
         Get value of a cell
-        
+
         :param row: horizontal index of target cell
         :param col: vertical index of target cell
         """
 
         return self.cells[row][col]
-
 
     def is_empty(self, row, col):
         """
@@ -32,10 +31,9 @@ class Board:
         :param col: vertical index of target cell
         """
 
-        return self.cells[row][col] == None
+        return self.cells[row][col] is None
 
-
-    def get_empty_cells(self): 
+    def get_empty_cells(self):
         """
         Get a list of all empty cells in the board in two-tupple format: (row, col)
         """
@@ -48,26 +46,24 @@ class Board:
 
         return empty
 
-
     def place_mark(self, row, col, player):
         """
         Place a mark at a cell.
-        
+
         :param row: horizontal index of target cell
         :param col: vertical index of target cell
         :param player: Mark to place. ('X' or 'O')
         """
 
-        if not((0 <= row < 3) and (0 <= col < 3)): # Check boundary
+        if not ((0 <= row < 3) and (0 <= col < 3)):  # Check boundary
             print(f"Coordinate ({row}, {col}) is out of bounds!")
             return
-        
-        if not(self.is_empty(row, col)): # Check cell 
+
+        if not (self.is_empty(row, col)):  # Check cell
             print(f"Cell ({row}, {col}) is full!")
             return
-        
-        self.cells[row][col] = player
 
+        self.cells[row][col] = player
 
     def remove_mark(self, row, col):
         """
@@ -79,7 +75,6 @@ class Board:
 
         self.cells[row][col] = None
 
-    
     def copy(self):
         """
         Return a copy of the board.
@@ -89,10 +84,9 @@ class Board:
         copy.cells = deepcopy(self.cells)
         return copy
 
-
     def clear(self):
         """
-        Reset the board.        
+        Reset the board.
         """
 
         self.__init__()

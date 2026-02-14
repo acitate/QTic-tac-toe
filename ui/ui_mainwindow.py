@@ -1,23 +1,24 @@
 # -*- coding: utf-8 -*-
 
-################################################################################
-## Form generated from reading UI file 'ticujeWzV.ui'
+##########################################################################
+# Form generated from reading UI file 'ticujeWzV.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.3
+# Created by: Qt User Interface Compiler version 6.9.3
 ##
-## WARNING! All changes made in this file will be lost when recompiling UI file!
-################################################################################
+# WARNING! All changes made in this file will be lost when recompiling UI file!
+##########################################################################
 
 from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
-    QMetaObject, QObject, QPoint, QRect,
-    QSize, QTime, QUrl, Qt)
+                            QMetaObject, QObject, QPoint, QRect,
+                            QSize, QTime, QUrl, Qt)
 from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
-    QFont, QFontDatabase, QGradient, QIcon,
-    QImage, QKeySequence, QLinearGradient, QPainter,
-    QPalette, QPixmap, QRadialGradient, QTransform)
+                           QFont, QFontDatabase, QGradient, QIcon,
+                           QImage, QKeySequence, QLinearGradient, QPainter,
+                           QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QGridLayout, QLabel,
-    QLayout, QMainWindow, QPushButton, QSizePolicy,
-    QStatusBar, QWidget)
+                               QLayout, QMainWindow, QPushButton, QSizePolicy,
+                               QStatusBar, QWidget)
+
 
 class Ui_QTicTacToe(object):
     def setupUi(self, QTicTacToe):
@@ -54,7 +55,8 @@ class Ui_QTicTacToe(object):
         self.board = QGridLayout(self.gridLayoutWidget)
         self.board.setSpacing(0)
         self.board.setObjectName(u"board")
-        self.board.setSizeConstraint(QLayout.SizeConstraint.SetDefaultConstraint)
+        self.board.setSizeConstraint(
+            QLayout.SizeConstraint.SetDefaultConstraint)
         self.board.setContentsMargins(0, 0, 0, 0)
         self.cell_0_2 = QPushButton(self.gridLayoutWidget)
         self.cell_0_2.setObjectName(u"cell_0_2")
@@ -131,16 +133,32 @@ class Ui_QTicTacToe(object):
     # setupUi
 
     def retranslateUi(self, QTicTacToe):
-        QTicTacToe.setWindowTitle(QCoreApplication.translate("QTicTacToe", u"Tic Tac Toe", None))
-        self.label.setText(QCoreApplication.translate("QTicTacToe", u"Status:", None))
+        QTicTacToe.setWindowTitle(
+            QCoreApplication.translate(
+                "QTicTacToe", u"Tic Tac Toe", None))
+        self.label.setText(
+            QCoreApplication.translate(
+                "QTicTacToe", u"Status:", None))
         self.status.setText("")
-        self.new_game.setText(QCoreApplication.translate("QTicTacToe", u"New Game", None))
-        self.quit.setText(QCoreApplication.translate("QTicTacToe", u"quit", None))
-        self.ai.setItemText(0, QCoreApplication.translate("QTicTacToe", u"Random", None))
-        self.ai.setItemText(1, QCoreApplication.translate("QTicTacToe", u"Minimax", None))
+        self.new_game.setText(
+            QCoreApplication.translate(
+                "QTicTacToe", u"New Game", None))
+        self.quit.setText(
+            QCoreApplication.translate(
+                "QTicTacToe", u"quit", None))
+        self.ai.setItemText(
+            0, QCoreApplication.translate(
+                "QTicTacToe", u"Random", None))
+        self.ai.setItemText(
+            1, QCoreApplication.translate(
+                "QTicTacToe", u"Minimax", None))
 
-        self.mode.setItemText(0, QCoreApplication.translate("QTicTacToe", u"Player VS Player", None))
-        self.mode.setItemText(1, QCoreApplication.translate("QTicTacToe", u"Player VS AI", None))
+        self.mode.setItemText(
+            0, QCoreApplication.translate(
+                "QTicTacToe", u"Player VS Player", None))
+        self.mode.setItemText(
+            1, QCoreApplication.translate(
+                "QTicTacToe", u"Player VS AI", None))
 
         self.cell_0_2.setText("")
         self.cell_1_2.setText("")
@@ -151,7 +169,10 @@ class Ui_QTicTacToe(object):
         self.cell_1_0.setText("")
         self.cell_2_1.setText("")
         self.cell_2_2.setText("")
-        self.label_2.setText(QCoreApplication.translate("QTicTacToe", u"Game mode", None))
-        self.label_3.setText(QCoreApplication.translate("QTicTacToe", u"AI:", None))
+        self.label_2.setText(
+            QCoreApplication.translate(
+                "QTicTacToe", u"Game mode", None))
+        self.label_3.setText(
+            QCoreApplication.translate(
+                "QTicTacToe", u"AI:", None))
     # retranslateUi
-

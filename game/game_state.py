@@ -16,11 +16,10 @@ class GameState:
         self.current_player = 'X'
         self.status = GameResult.ONGOING
 
-
     def make_move(self, row, col):
         """
         Reject move if invalid, place mark on board, evaluate board using rules and update status of match.
-        
+
         :param row: horizontal index of target cell
         :param col: vertical index of target cell
         """
@@ -31,13 +30,14 @@ class GameState:
             return False  # Invalid move
 
         self.board.place_mark(row, col, self.current_player)
-        self.status = GameResult(rules.evaluate_board(self.board)) # Update game status
+        self.status = GameResult(
+            rules.evaluate_board(
+                self.board))  # Update game status
 
-        if self.status == GameResult.ONGOING: 
-            self.current_player = 'O' if self.current_player == 'X' else 'X' # Update current player
+        if self.status == GameResult.ONGOING:
+            self.current_player = 'O' if self.current_player == 'X' else 'X'  # Update current player
 
         return self.status
-
 
     def get_board(self):
         """
@@ -45,7 +45,6 @@ class GameState:
         """
 
         return self.board.copy()
-
 
     def reset(self):
         self.__init__()

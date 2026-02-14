@@ -2,7 +2,7 @@ from game.game_state import GameState, GameResult
 from game.rules import *
 
 scores = {"DRAW": 0, "AI_WIN": 1, "PLAYER_WIN": -1}
-    
+
 
 def get_move(game_state: GameState):
     board = game_state.get_board()
@@ -61,4 +61,3 @@ def relative_score_evaluation(AI_symbol, game_result: GameResult):
         return scores["PLAYER_WIN"]
     else:
         return scores["DRAW"]
-
