@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'ticYemupa.ui'
+## Form generated from reading UI file 'ticujeWzV.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.9.3
 ##
@@ -112,6 +112,12 @@ class Ui_QTicTacToe(object):
 
         self.board.addWidget(self.cell_2_2, 2, 2, 1, 1)
 
+        self.label_2 = QLabel(self.centralwidget)
+        self.label_2.setObjectName(u"label_2")
+        self.label_2.setGeometry(QRect(120, 10, 91, 20))
+        self.label_3 = QLabel(self.centralwidget)
+        self.label_3.setObjectName(u"label_3")
+        self.label_3.setGeometry(QRect(70, 60, 31, 20))
         QTicTacToe.setCentralWidget(self.centralwidget)
         self.statusbar = QStatusBar(QTicTacToe)
         self.statusbar.setObjectName(u"statusbar")
@@ -143,5 +149,7 @@ class Ui_QTicTacToe(object):
         self.cell_1_0.setText("")
         self.cell_2_1.setText("")
         self.cell_2_2.setText("")
+        self.label_2.setText(QCoreApplication.translate("QTicTacToe", u"Game mode", None))
+        self.label_3.setText(QCoreApplication.translate("QTicTacToe", u"AI:", None))
     # retranslateUi
 
