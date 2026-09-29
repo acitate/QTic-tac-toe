@@ -1,3 +1,5 @@
+from PySide6.QtCore import QSize
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QMainWindow
 from ui.ui_mainwindow import Ui_QTicTacToe
 from game.game_state import GameState
@@ -22,7 +24,14 @@ class MainApp(QMainWindow):
             [self.ui.cell_2_0, self.ui.cell_2_1, self.ui.cell_2_2]
         ]
 
+        # Keep a copy of the base font so cell text can be rescaled
+        # proportionally to the board size.
+        self.base_font = QFont(self.ui.cell_0_0.font())
+
         self.setup_signals()
+        # The board area refits the board whenever the window changes shape,
+        # including when the AI row appears without a window resize.
+        self.ui.gridLayoutWidget.boardResized.connect(self.scale_cell_font)
         self.update_ui_board()
 
     def setup_signals(self):
@@ -107,3 +116,41 @@ class MainApp(QMainWindow):
 
         self.reset_game()
         print(f"AI set to {self.ui.ai.currentText()}")
+
+    def showEvent(self, event):
+        """
+        Marks are only measurable once the window has a real size.
+        """
+
+        super(MainApp, self).showEvent(event)
+        self.scale_cell_font()
+
+    def resizeEvent(self, event):
+        """
+        Keeps the cell text proportional to the board it sits in.
+        """
+
+        super(MainApp, self).resizeEvent(event)
+        self.scale_cell_font()
+
+    def scale_cell_font(self):
+        """
+        Rescales the X/O font to roughly half the cell height.
+
+        The mark is painted at the cell's size, so a fixed point size
+        would overflow on a small window and look lost on a large one.
+        """
+
+        cell = self.ui.cell_0_0
+        if cell.height() <= 0:
+            return
+
+        # A mark drawn at this point size fills the cell without clipping;
+        # cell height is in pixels, so convert back to points for the font.
+        points = cell.height() * 0.42 * 72.0 / self.logicalDpiY()
+
+        font = QFont(self.base_font)
+        font.setPointSize(max(8, int(round(points))))
+        for row in self.buttons:
+            for btn in row:
+                btn.setFont(font)
